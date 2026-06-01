@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My wishlist</title>
+    <link rel="stylesheet" href="wishlist.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>Local wishlist</h1>
+        <p class="sub">Amazon.in &amp; Worthing.in — folders, images, and prices</p>
+      </div>
+      <div class="actions">
+        <button id="openDash" type="button">Dashboard</button>
+        <button id="exportZip" type="button">Download backup (ZIP)</button>
+        <button id="refresh" type="button">Refresh</button>
+        <button id="clearAll" type="button" class="danger">Clear all</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="folders-panel" aria-label="Folders">
+        <h2 class="folders-heading">Folders</h2>
+        <button id="createFolder" type="button" class="folder-new">+ New folder</button>
+        <ul id="folderList" class="folder-list"></ul>
+      </aside>
+      <div class="main-col">
+        <p id="filterLabel" class="filter-label"></p>
+        <p id="empty" class="empty hidden">No items in this view.</p>
+        <main id="grid" class="grid" aria-live="polite"></main>
+      </div>
+    </div>
+    <template id="cardTpl">
+      <article class="card">
+        <div class="thumb-wrap">
+          <img class="thumb" alt="" />
+        </div>
+        <div class="body">
+          <h2 class="card-title"></h2>
+          <p class="meta"></p>
+          <p class="price"></p>
+          <div class="folder-row">
+            <label class="fld-label">Folder</label>
+            <select class="folder-select"></select>
+          </div>
+          <p class="desc"></p>
+          <p class="added"></p>
+          <div class="card-actions">
+            <a class="link" target="_blank" rel="noopener">Open product page</a>
+            <button type="button" class="remove">Remove</button>
+          </div>
+        </div>
+      </article>
+    </template>
+    <div id="editOverlay" class="edit-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="edit-dialog">
+        <h3 id="editTitle">Image URL &amp; price</h3>
+        <p class="edit-hint">Right-click a card to open this. Saves the product page link separately.</p>
+        <label class="edit-field">
+          <span>Displayed price</span>
+          <input id="editPrice" type="text" autocomplete="off" />
+        </label>
+        <label class="edit-field">
+          <span>Cover image URL</span>
+          <input id="editImgUrl" type="url" autocomplete="off" placeholder="https://…" />
+        </label>
+        <label class="edit-check">
+          <input id="editRefetch" type="checkbox" />
+          <span>Download image from URL into extension</span>
+        </label>
+        <div class="edit-actions">
+          <button id="editSave" type="button" class="edit-primary">Save</button>
+          <button id="editCancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script src="lib/jszip.min.js"></script>
+    <script src="storage.js"></script>
+    <script src="backup.js"></script>
+    <script src="wishlist.js"></script>
+  </body>
+</html>

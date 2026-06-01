@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 340px;
+  margin: 0;
+  padding: 14px 16px;
+  font-family: system-ui, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+  color: #0f1111;
+  background: #fff;
+}
+h1 {
+  font-size: 15px;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.hint {
+  margin: 0 0 12px;
+  line-height: 1.45;
+  color: #565959;
+}
+.recent {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d5d9d9;
+}
+.recent-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #565959;
+}
+.recent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.recent-empty {
+  margin: 0;
+  font-size: 12px;
+  color: #565959;
+  display: none;
+}
+.recent-empty.visible {
+  display: block;
+}
+.recent-card {
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f7fafa;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.recent-thumb {
+  aspect-ratio: 3 / 4;
+  background: #e3e6e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.recent-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.recent-placeholder {
+  font-size: 11px;
+  color: #768060;
+  padding: 4px;
+  text-align: center;
+}
+.recent-meta {
+  padding: 6px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.recent-meta a {
+  font-size: 11px;
+  font-weight: 700;
+  color: #007185;
+  text-decoration: none;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.recent-meta a:hover {
+  text-decoration: underline;
+}
+.recent-meta .recent-price {
+  font-size: 12px;
+  font-weight: 700;
+}
+.recent-meta .recent-date {
+  font-size: 10px;
+  color: #565959;
+}
+button {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid #d5d9d9;
+  background: #ffd814;
+  color: #0f1111;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+button.secondary {
+  background: #fff;
+}
+button:hover {
+  filter: brightness(0.97);
+}
+.status {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #007185;
+}

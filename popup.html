@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Local wishlist</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Amazon local wishlist</h1>
+    <p class="hint">
+      On a product page (…/dp/ASIN…), use the yellow <strong>Add to local wishlist</strong> button, or click below.
+    </p>
+    <section class="recent" aria-labelledby="recent-heading">
+      <h2 id="recent-heading" class="recent-title">Last saved</h2>
+      <div id="recentGrid" class="recent-grid"></div>
+      <p id="recentEmpty" class="recent-empty">No items yet.</p>
+    </section>
+    <button id="addTab" type="button">Save this tab’s product</button>
+    <button id="openWishlist" type="button" class="secondary">Open wishlist grid</button>
+    <button id="exportBtn" type="button" class="secondary">Export backup (ZIP)</button>
+    <button id="importBtn" type="button" class="secondary">Import backup (ZIP)</button>
+    <input id="importFile" type="file" accept=".zip,application/zip" hidden />
+    <p id="status" class="status" aria-live="polite"></p>
+    <script src="lib/jszip.min.js"></script>
+    <script src="storage.js"></script>
+    <script src="backup.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

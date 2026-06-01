@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Wishlist dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Book &amp; comics wishlist</h1>
+        <p class="sub">Amazon India &amp; Worthing.in — stored only in this browser</p>
+      </div>
+    </header>
+
+    <section class="stats" aria-labelledby="stats-heading">
+      <h2 id="stats-heading" class="sr-only">Totals</h2>
+      <div class="stat-cards">
+        <div class="stat">
+          <span class="stat-label">Items</span>
+          <span id="stCount" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Folders</span>
+          <span id="stFolders" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Prices summed (₹)</span>
+          <span id="stSum" class="stat-value">0</span>
+        </div>
+        <div class="stat warn">
+          <span class="stat-label">Unpriced / unparsed</span>
+          <span id="stUnknown" class="stat-value">0</span>
+        </div>
+      </div>
+      <p class="note">Totals assume Indian-style prices (₹ / Rs.). Other formats may not be counted in the sum.</p>
+    </section>
+
+    <section class="folders-table-wrap">
+      <h2>Total by folder</h2>
+      <table class="folder-totals" aria-label="Price totals per folder">
+        <thead>
+          <tr>
+            <th>Folder</th>
+            <th>Items</th>
+            <th>Sum (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="folderTotalsBody"></tbody>
+      </table>
+    </section>
+
+    <section class="recent-wrap">
+      <h2>Recently saved</h2>
+      <div id="recentGrid" class="recent-grid"></div>
+      <p id="recentEmpty" class="recent-empty">No items yet.</p>
+    </section>
+
+    <section class="actions">
+      <button id="saveTab" type="button" class="primary">Save this tab’s product</button>
+      <button id="openWishlist" type="button" class="secondary">Open wishlist grid</button>
+      <button id="exportBtn" type="button" class="secondary">Export backup (ZIP)</button>
+      <button id="importBtn" type="button" class="secondary">Import backup (ZIP)</button>
+      <input id="importFile" type="file" accept=".zip,application/zip" hidden />
+      <p id="status" class="status" aria-live="polite"></p>
+      <p class="hint">
+        <strong>Tip:</strong> Right-click a product tile on Amazon search or Worthing listings; use the browser menu
+        “Save product page…” on open PDPs.
+      </p>
+    </section>
+    <script src="lib/jszip.min.js"></script>
+    <script src="prices.js"></script>
+    <script src="storage.js"></script>
+    <script src="backup.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
